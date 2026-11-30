@@ -142,7 +142,7 @@ def compute_map_figsize(xlim, ylim, width_mm, cbar_frac, mm_to_in=1 / 25.4):
     return (fig_width_in, fig_height_in)
 
 
-def add_direct_labels(ax, curves, min_sep_frac=0.09, x_offset=6):
+def add_direct_labels(ax, curves, min_sep_frac=0.09, x_offset=6, boxed=True):
     """Label each line directly to the right of its endpoint instead of using
     a legend.
 
@@ -152,6 +152,7 @@ def add_direct_labels(ax, curves, min_sep_frac=0.09, x_offset=6):
     curves : list of (x_data, y_data, text, color) tuples
     min_sep_frac : minimum vertical spacing between labels (fraction of y-range)
     x_offset : horizontal distance in points between line end and label
+    boxed : draw a semi-transparent white box behind each label
     """
     entries = []
     for x_data, y_data, text, color in curves:
@@ -185,7 +186,7 @@ def add_direct_labels(ax, curves, min_sep_frac=0.09, x_offset=6):
         facecolor="white",
         edgecolor="none",
         alpha=0.75,
-    )
+    ) if boxed else None
 
     for x_end, y_end, text, color in entries:
         ax.annotate(
